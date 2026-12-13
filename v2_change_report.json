@@ -1,0 +1,1164 @@
+[
+ {
+  "key": "0_5",
+  "course": "C语言程序设计",
+  "title": "它是C语言的灵魂",
+  "changed": 1,
+  "total": 18
+ },
+ {
+  "key": "1_5",
+  "course": "数据结构与算法分析",
+  "title": "按金额排序、要快速查某个商家",
+  "changed": 1,
+  "total": 23
+ },
+ {
+  "key": "4_7",
+  "course": "Linux操作系统",
+  "title": "脚本里我还喜欢把命令串起来用",
+  "changed": 1,
+  "total": 11
+ },
+ {
+  "key": "5_0",
+  "course": "人工智能导论",
+  "title": "这门课是整个AI专业的总纲和入门地图",
+  "changed": 2,
+  "total": 8
+ },
+ {
+  "key": "5_4",
+  "course": "人工智能导论",
+  "title": "神经网络里",
+  "changed": 1,
+  "total": 18
+ },
+ {
+  "key": "7_3",
+  "course": "数字语音处理",
+  "title": "你对着手机按住说话",
+  "changed": 2,
+  "total": 15
+ },
+ {
+  "key": "7_5",
+  "course": "数字语音处理",
+  "title": "发出去就得先数字化",
+  "changed": 1,
+  "total": 18
+ },
+ {
+  "key": "7_7",
+  "course": "数字语音处理",
+  "title": "你发语音时旁边可能开着空调、或者你用免提",
+  "changed": 2,
+  "total": 16
+ },
+ {
+  "key": "8_6",
+  "course": "数据分析与可视化",
+  "title": "把关系坐实",
+  "changed": 1,
+  "total": 16
+ },
+ {
+  "key": "9_2",
+  "course": "数据库原理",
+  "title": "先从业务画E-R图、再",
+  "changed": 1,
+  "total": 14
+ },
+ {
+  "key": "10_0",
+  "course": "智能计算",
+  "title": "当传统梯度下降走不通",
+  "changed": 1,
+  "total": 12
+ },
+ {
+  "key": "10_3",
+  "course": "智能计算",
+  "title": "优化的不只是\"先送哪后送哪\"",
+  "changed": 1,
+  "total": 10
+ },
+ {
+  "key": "11_0",
+  "course": "机器学习与深度学习",
+  "title": "机器学习与深度学习这门课是AI方法论的发",
+  "changed": 2,
+  "total": 10
+ },
+ {
+  "key": "11_3",
+  "course": "机器学习与深度学习",
+  "title": "相册想全自动",
+  "changed": 1,
+  "total": 12
+ },
+ {
+  "key": "11_5",
+  "course": "机器学习与深度学习",
+  "title": "卷积神经网络",
+  "changed": 1,
+  "total": 16
+ },
+ {
+  "key": "12_0",
+  "course": "自然语言处理",
+  "title": "自然语言处理这门课教计算机怎么读懂和生",
+  "changed": 1,
+  "total": 11
+ },
+ {
+  "key": "12_3",
+  "course": "自然语言处理",
+  "title": "判断一篇文",
+  "changed": 1,
+  "total": 14
+ },
+ {
+  "key": "12_6",
+  "course": "自然语言处理",
+  "title": "自注意力本身还没解决一词多义",
+  "changed": 1,
+  "total": 13
+ },
+ {
+  "key": "14_0",
+  "course": "计算机视觉",
+  "title": "计算机视觉这门课教计算机怎么从像素里\"",
+  "changed": 1,
+  "total": 11
+ },
+ {
+  "key": "14_1",
+  "course": "计算机视觉",
+  "title": "技术脉络经历了三代",
+  "changed": 1,
+  "total": 14
+ },
+ {
+  "key": "14_2",
+  "course": "计算机视觉",
+  "title": "手机人脸解锁这一件事从头走一遍",
+  "changed": 1,
+  "total": 16
+ },
+ {
+  "key": "15_7",
+  "course": "面向对象程序设计",
+  "title": "顾客点\"奶茶\"和点\"奶",
+  "changed": 1,
+  "total": 11
+ },
+ {
+  "key": "15_8",
+  "course": "面向对象程序设计",
+  "title": "有些规矩又必须定死、又不能给默认实现",
+  "changed": 1,
+  "total": 13
+ },
+ {
+  "key": "15_9",
+  "course": "面向对象程序设计",
+  "title": "前人还总结出几个常用套路",
+  "changed": 16,
+  "total": 17
+ },
+ {
+  "key": "15_10",
+  "course": "面向对象程序设计",
+  "title": "SOLID五",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "16_0",
+  "course": "大学物理1",
+  "title": "宏观世界怎么动、",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "16_1",
+  "course": "大学物理1",
+  "title": "为什么这门课排在数学之后",
+  "changed": 9,
+  "total": 10
+ },
+ {
+  "key": "16_2",
+  "course": "大学物理1",
+  "title": "一条工业机械臂的一个关节来走一遍",
+  "changed": 5,
+  "total": 5
+ },
+ {
+  "key": "16_3",
+  "course": "大学物理1",
+  "title": "机械臂要转起",
+  "changed": 16,
+  "total": 19
+ },
+ {
+  "key": "16_4",
+  "course": "大学物理1",
+  "title": "整条臂往后甩或者电机突",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "16_5",
+  "course": "大学物理1",
+  "title": "关节电机转起来、芯片也在跑",
+  "changed": 13,
+  "total": 16
+ },
+ {
+  "key": "16_6",
+  "course": "大学物理1",
+  "title": "热不能一直堆在芯片里",
+  "changed": 11,
+  "total": 12
+ },
+ {
+  "key": "16_7",
+  "course": "大学物理1",
+  "title": "看手机内部电路和屏幕",
+  "changed": 14,
+  "total": 16
+ },
+ {
+  "key": "16_8",
+  "course": "大学物理1",
+  "title": "只对运动电荷起作",
+  "changed": 11,
+  "total": 13
+ },
+ {
+  "key": "16_9",
+  "course": "大学物理1",
+  "title": "机械臂一动一静、芯片一热一电",
+  "changed": 6,
+  "total": 6
+ },
+ {
+  "key": "17_0",
+  "course": "大学物理2",
+  "title": "大学物理2把物理从经典宏观拉到微观粒子",
+  "changed": 8,
+  "total": 9
+ },
+ {
+  "key": "17_1",
+  "course": "大学物理2",
+  "title": "物理1是连着的——物理1讲了电场磁场怎么",
+  "changed": 8,
+  "total": 10
+ },
+ {
+  "key": "17_2",
+  "course": "大学物理2",
+  "title": "从拿起手机拍照这一件事走一遍",
+  "changed": 5,
+  "total": 5
+ },
+ {
+  "key": "17_3",
+  "course": "大学物理2",
+  "title": "光首先作为一列波到达镜头",
+  "changed": 8,
+  "total": 13
+ },
+ {
+  "key": "17_4",
+  "course": "大学物理2",
+  "title": "处理多束光相遇的问题",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "17_5",
+  "course": "大学物理2",
+  "title": "证明光真的是波",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "17_6",
+  "course": "大学物理2",
+  "title": "立刻遇到衍射——这是相机",
+  "changed": 12,
+  "total": 15
+ },
+ {
+  "key": "17_7",
+  "course": "大学物理2",
+  "title": "这一步从波动切换",
+  "changed": 12,
+  "total": 14
+ },
+ {
+  "key": "17_8",
+  "course": "大学物理2",
+  "title": "为什么手机摄像头能做到这么清晰、芯片能刻",
+  "changed": 10,
+  "total": 11
+ },
+ {
+  "key": "17_9",
+  "course": "大学物理2",
+  "title": "传感器和镜头都封装在一个很小的密闭空间里",
+  "changed": 14,
+  "total": 19
+ },
+ {
+  "key": "17_10",
+  "course": "大学物理2",
+  "title": "说一个手机拍照后导航定位绕不开的问题——",
+  "changed": 14,
+  "total": 18
+ },
+ {
+  "key": "17_11",
+  "course": "大学物理2",
+  "title": "从一束光进来变干涉、衍射、偏振",
+  "changed": 6,
+  "total": 6
+ },
+ {
+  "key": "18_0",
+  "course": "工程制图与计算机绘图",
+  "title": "工程制图与计算机绘图教的是怎么把脑子里",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "18_1",
+  "course": "工程制图与计算机绘图",
+  "title": "为什么先学手画图再学CAD",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "18_2",
+  "course": "工程制图与计算机绘图",
+  "title": "设计一个机械臂上的轴套零件、从草图到装",
+  "changed": 5,
+  "total": 5
+ },
+ {
+  "key": "18_3",
+  "course": "工程制图与计算机绘图",
+  "title": "把这个零件表达清楚",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "18_4",
+  "course": "工程制图与计算机绘图",
+  "title": "告诉车间每个面做多",
+  "changed": 15,
+  "total": 16
+ },
+ {
+  "key": "18_5",
+  "course": "工程制图与计算机绘图",
+  "title": "图面内容多了以后不能一团乱",
+  "changed": 10,
+  "total": 11
+ },
+ {
+  "key": "18_6",
+  "course": "工程制图与计算机绘图",
+  "title": "在三维里动",
+  "changed": 14,
+  "total": 16
+ },
+ {
+  "key": "18_7",
+  "course": "工程制图与计算机绘图",
+  "title": "装配约",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "18_8",
+  "course": "工程制图与计算机绘图",
+  "title": "在软件里做干涉检查",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "19_0",
+  "course": "数学建模与MATLAB",
+  "title": "数学建模与MATLAB这门课教的是怎么",
+  "changed": 6,
+  "total": 7
+ },
+ {
+  "key": "19_1",
+  "course": "数学建模与MATLAB",
+  "title": "为什么它在高数、线代、概率之后",
+  "changed": 7,
+  "total": 8
+ },
+ {
+  "key": "19_2",
+  "course": "数学建模与MATLAB",
+  "title": "\"预测一场传染病在城市里怎么扩散、最后",
+  "changed": 5,
+  "total": 5
+ },
+ {
+  "key": "19_3",
+  "course": "数学建模与MATLAB",
+  "title": "到问题第一步是建模五步法",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "19_4",
+  "course": "数学建模与MATLAB",
+  "title": "在MATLAB里算",
+  "changed": 14,
+  "total": 17
+ },
+ {
+  "key": "19_5",
+  "course": "数学建模与MATLAB",
+  "title": "微分方",
+  "changed": 15,
+  "total": 17
+ },
+ {
+  "key": "19_6",
+  "course": "数学建模与MATLAB",
+  "title": "算一段累积量",
+  "changed": 11,
+  "total": 15
+ },
+ {
+  "key": "19_7",
+  "course": "数学建模与MATLAB",
+  "title": "用真实数据反推让误",
+  "changed": 11,
+  "total": 14
+ },
+ {
+  "key": "19_8",
+  "course": "数学建模与MATLAB",
+  "title": "算完不能只看一串数字",
+  "changed": 10,
+  "total": 13
+ },
+ {
+  "key": "19_9",
+  "course": "数学建模与MATLAB",
+  "title": "五步法定出logistic/S",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "20_0",
+  "course": "概率论与数理统计",
+  "title": "概率论与数理统计研究随机现象的数量规律",
+  "changed": 6,
+  "total": 9
+ },
+ {
+  "key": "20_6",
+  "course": "概率论与数理统计",
+  "title": "单个用户点不点是很零散",
+  "changed": 3,
+  "total": 17
+ },
+ {
+  "key": "20_7",
+  "course": "概率论与数理统计",
+  "title": "正态分布f(x)=1/(σ√(2π))",
+  "changed": 12,
+  "total": 13
+ },
+ {
+  "key": "20_8",
+  "course": "概率论与数理统计",
+  "title": "我们抽了n=100个用户",
+  "changed": 12,
+  "total": 13
+ },
+ {
+  "key": "20_9",
+  "course": "概率论与数理统计",
+  "title": "版本A转化率10%、版本B转化率12%",
+  "changed": 18,
+  "total": 18
+ },
+ {
+  "key": "20_10",
+  "course": "概率论与数理统计",
+  "title": "贝叶斯和期望方差刻画单",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "21_0",
+  "course": "线性代数",
+  "title": "线性代数是AI的\"语言层\"",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "21_1",
+  "course": "线性代数",
+  "title": "一个高×",
+  "changed": 15,
+  "total": 16
+ },
+ {
+  "key": "21_2",
+  "course": "线性代数",
+  "title": "就得求逆",
+  "changed": 15,
+  "total": 19
+ },
+ {
+  "key": "21_3",
+  "course": "线性代数",
+  "title": "更常见的问题是给定b反解x",
+  "changed": 17,
+  "total": 19
+ },
+ {
+  "key": "21_4",
+  "course": "线性代数",
+  "title": "到特征值",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "21_5",
+  "course": "线性代数",
+  "title": "对角化让这件事算得更快",
+  "changed": 9,
+  "total": 12
+ },
+ {
+  "key": "21_6",
+  "course": "线性代数",
+  "title": "方向这件事本身",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "21_7",
+  "course": "线性代数",
+  "title": "这样从像素矩阵的乘法、可逆与行列式、解方",
+  "changed": 6,
+  "total": 6
+ },
+ {
+  "key": "22_0",
+  "course": "高等数学1",
+  "title": "高等数学1讲一元微积分的三大基石——极限",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "22_1",
+  "course": "高等数学1",
+  "title": "走到谷底",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "22_2",
+  "course": "高等数学1",
+  "title": "你想知道脚下的坡度往哪边陡、",
+  "changed": 18,
+  "total": 18
+ },
+ {
+  "key": "22_3",
+  "course": "高等数学1",
+  "title": "一条切线近似整个山坡还不够准",
+  "changed": 16,
+  "total": 16
+ },
+ {
+  "key": "22_4",
+  "course": "高等数学1",
+  "title": "你想知道这一段一共下降了多少",
+  "changed": 19,
+  "total": 19
+ },
+ {
+  "key": "22_5",
+  "course": "高等数学1",
+  "title": "随时间连续变化",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "22_6",
+  "course": "高等数学1",
+  "title": "这样极限给\"趋近\"立了严格规矩",
+  "changed": 6,
+  "total": 6
+ },
+ {
+  "key": "23_0",
+  "course": "高等数学2",
+  "title": "高等数学2把一元微积分推广到多元和动态",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "23_1",
+  "course": "高等数学2",
+  "title": "先把下山问题升级",
+  "changed": 16,
+  "total": 16
+ },
+ {
+  "key": "23_2",
+  "course": "高等数学2",
+  "title": "真正决定往哪走最快的是梯度",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "23_3",
+  "course": "高等数学2",
+  "title": "下山的时候我们还想算一整块山谷的体积、",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "23_4",
+  "course": "高等数学2",
+  "title": "高斯公式和斯托克斯公式是这套",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "23_5",
+  "course": "高等数学2",
+  "title": "换一个场景",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "23_6",
+  "course": "高等数学2",
+  "title": "不管是山坡上的阻尼振动还是网络隐状态的演",
+  "changed": 19,
+  "total": 19
+ },
+ {
+  "key": "23_7",
+  "course": "高等数学2",
+  "title": "重积分",
+  "changed": 6,
+  "total": 6
+ },
+ {
+  "key": "24_0",
+  "course": "C语言程序设计实验",
+  "title": "这门实验课是C语言理论课的动手验证版",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "24_1",
+  "course": "C语言程序设计实验",
+  "title": "这门课五个实验的顺序不是随便排",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "24_2",
+  "course": "C语言程序设计实验",
+  "title": "整个过程我养成的最关键习惯是按\"目的—原",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "24_3",
+  "course": "C语言程序设计实验",
+  "title": "实验一从Hello World开始",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "24_4",
+  "course": "C语言程序设计实验",
+  "title": "光会从上往下顺序执行",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "24_5",
+  "course": "C语言程序设计实验",
+  "title": "分支解决了\"选哪条路\"",
+  "changed": 16,
+  "total": 16
+ },
+ {
+  "key": "24_6",
+  "course": "C语言程序设计实验",
+  "title": "写多了很快撞上一个现实问题",
+  "changed": 19,
+  "total": 19
+ },
+ {
+  "key": "24_7",
+  "course": "C语言程序设计实验",
+  "title": "既然问题出在函数拿不到原变量的地址",
+  "changed": 20,
+  "total": 20
+ },
+ {
+  "key": "25_0",
+  "course": "人工智能专业实习",
+  "title": "这次实习是在一家做智慧校园产品的科技公司",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "25_1",
+  "course": "人工智能专业实习",
+  "title": "做这么一段实习",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "25_2",
+  "course": "人工智能专业实习",
+  "title": "整个实习按十周节奏推进",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "25_3",
+  "course": "人工智能专业实习",
+  "title": "先说我接手的任务本身",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "25_4",
+  "course": "人工智能专业实习",
+  "title": "第一周是环境搭建与入门",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "25_5",
+  "course": "人工智能专业实习",
+  "title": "第二到四周我承担资讯流页面",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "25_6",
+  "course": "人工智能专业实习",
+  "title": "有了资讯流这一套卡片组件和网络请求封装",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "25_7",
+  "course": "人工智能专业实习",
+  "title": "各模块写完只是能在本地跑",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "25_8",
+  "course": "人工智能专业实习",
+  "title": "第9段讲解",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "26_0",
+  "course": "人工智能市场调研",
+  "title": "这次市场调研是一门实践性课程",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "26_1",
+  "course": "人工智能市场调研",
+  "title": "做这件事",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "26_2",
+  "course": "人工智能市场调研",
+  "title": "整个调研按五步推进",
+  "changed": 10,
+  "total": 10
+ },
+ {
+  "key": "26_3",
+  "course": "人工智能市场调研",
+  "title": "第一步是方案设计",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "26_4",
+  "course": "人工智能市场调研",
+  "title": "第二步不是急着发问卷",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "26_5",
+  "course": "人工智能市场调研",
+  "title": "有了方案和行业背景",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "26_6",
+  "course": "人工智能市场调研",
+  "title": "第四步是数据整理与分析",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "26_7",
+  "course": "人工智能市场调研",
+  "title": "第五步才是撰写报告",
+  "changed": 10,
+  "total": 10
+ },
+ {
+  "key": "26_8",
+  "course": "人工智能市场调研",
+  "title": "说结果和核心发现",
+  "changed": 19,
+  "total": 19
+ },
+ {
+  "key": "27_0",
+  "course": "商务智能系统综合设计",
+  "title": "这个课程设计做的是一套二手房数据分析与预",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "27_1",
+  "course": "商务智能系统综合设计",
+  "title": "做这样一个设计",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "27_2",
+  "course": "商务智能系统综合设计",
+  "title": "整个系统按四层结构组织",
+  "changed": 5,
+  "total": 5
+ },
+ {
+  "key": "27_3",
+  "course": "商务智能系统综合设计",
+  "title": "最底下是数据层",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "27_4",
+  "course": "商务智能系统综合设计",
+  "title": "数据清洗和特征工程",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "27_5",
+  "course": "商务智能系统综合设计",
+  "title": "模型层",
+  "changed": 18,
+  "total": 18
+ },
+ {
+  "key": "27_6",
+  "course": "商务智能系统综合设计",
+  "title": "模型训好之后不能只放在命令行里看数字",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "27_7",
+  "course": "商务智能系统综合设计",
+  "title": "它们怎么协作",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "27_8",
+  "course": "商务智能系统综合设计",
+  "title": "主要有四块",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "27_9",
+  "course": "商务智能系统综合设计",
+  "title": "说设计结果",
+  "changed": 22,
+  "total": 22
+ },
+ {
+  "key": "28_0",
+  "course": "大学物理实验",
+  "title": "大学物理实验这门课是我大二时配合大学物理",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "28_1",
+  "course": "大学物理实验",
+  "title": "整个学期按从简单到复杂、从直接测量到间接",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "28_2",
+  "course": "大学物理实验",
+  "title": "第一个实验是长度与密度测量",
+  "changed": 19,
+  "total": 19
+ },
+ {
+  "key": "28_3",
+  "course": "大学物理实验",
+  "title": "第二个实验就在气垫导轨",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "28_4",
+  "course": "大学物理实验",
+  "title": "示波器",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "28_5",
+  "course": "大学物理实验",
+  "title": "第四个实验是霍尔效应法测磁感应强度",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "28_6",
+  "course": "大学物理实验",
+  "title": "的是光杠杆",
+  "changed": 18,
+  "total": 18
+ },
+ {
+  "key": "28_7",
+  "course": "大学物理实验",
+  "title": "这五个实验串起来其实是一条线",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "29_0",
+  "course": "智能机器人综合设计",
+  "title": "智能机器人综合设计是我大三下做的课程设计",
+  "changed": 10,
+  "total": 10
+ },
+ {
+  "key": "29_1",
+  "course": "智能机器人综合设计",
+  "title": "做双端",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "29_2",
+  "course": "智能机器人综合设计",
+  "title": "模块就顺着一条数据流",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "29_3",
+  "course": "智能机器人综合设计",
+  "title": "识别出来的是一串指令文本",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "29_4",
+  "course": "智能机器人综合设计",
+  "title": "把它变成屏幕上的动",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "29_5",
+  "course": "智能机器人综合设计",
+  "title": "怎么编",
+  "changed": 10,
+  "total": 10
+ },
+ {
+  "key": "29_6",
+  "course": "智能机器人综合设计",
+  "title": "把这些模块按数据流连起",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "29_7",
+  "course": "智能机器人综合设计",
+  "title": "这个设计涉及的关键知识点其实都来自前面几",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "29_8",
+  "course": "智能机器人综合设计",
+  "title": "最终系统在实验室环境下稳定跑起",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "30_0",
+  "course": "毕业实习",
+  "title": "毕业实习是我大四上学期做",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "30_1",
+  "course": "毕业实习",
+  "title": "整个实习按周推进",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "30_2",
+  "course": "毕业实习",
+  "title": "第一周熟悉业务",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "30_3",
+  "course": "毕业实习",
+  "title": "这相当于给模型出考卷",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "30_4",
+  "course": "毕业实习",
+  "title": "第四五周就可以考模型",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "30_5",
+  "course": "毕业实习",
+  "title": "有干净的数据",
+  "changed": 12,
+  "total": 12
+ },
+ {
+  "key": "30_6",
+  "course": "毕业实习",
+  "title": "第八周收尾",
+  "changed": 7,
+  "total": 7
+ },
+ {
+  "key": "30_7",
+  "course": "毕业实习",
+  "title": "最终的交付物和成果是实打实",
+  "changed": 15,
+  "total": 15
+ },
+ {
+  "key": "31_0",
+  "course": "毕业设计",
+  "title": "我的毕业设计做的是一个叫EvoCode",
+  "changed": 18,
+  "total": 18
+ },
+ {
+  "key": "31_1",
+  "course": "毕业设计",
+  "title": "做这件事",
+  "changed": 13,
+  "total": 13
+ },
+ {
+  "key": "31_2",
+  "course": "毕业设计",
+  "title": "我选了四十亿参数的代码专用模",
+  "changed": 10,
+  "total": 10
+ },
+ {
+  "key": "31_3",
+  "course": "毕业设计",
+  "title": "顺着EvoCode真正跑起来的顺序",
+  "changed": 9,
+  "total": 9
+ },
+ {
+  "key": "31_4",
+  "course": "毕业设计",
+  "title": "原始代码先交给LLM分析逻辑",
+  "changed": 11,
+  "total": 11
+ },
+ {
+  "key": "31_5",
+  "course": "毕业设计",
+  "title": "系统立刻自动跑测试",
+  "changed": 8,
+  "total": 8
+ },
+ {
+  "key": "31_6",
+  "course": "毕业设计",
+  "title": "进入多维Fitness打",
+  "changed": 16,
+  "total": 16
+ },
+ {
+  "key": "31_7",
+  "course": "毕业设计",
+  "title": "两代进化跑完",
+  "changed": 17,
+  "total": 17
+ },
+ {
+  "key": "31_8",
+  "course": "毕业设计",
+  "title": "为了证明这个提升不是偶然",
+  "changed": 14,
+  "total": 14
+ },
+ {
+  "key": "31_9",
+  "course": "毕业设计",
+  "title": "整个做下来我自己啃下的困难也不少",
+  "changed": 19,
+  "total": 19
+ }
+]

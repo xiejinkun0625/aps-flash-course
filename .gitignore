@@ -1,0 +1,9 @@
+# 旧版中文音频（另一套中文主讲版本，142MB，不随此仓库上传）
+audio/
+# Playwright 验收缓存与截图
+.playwright-cli/
+# 运行日志
+*.log
+# Python 缓存
+__pycache__/
+*.pyc

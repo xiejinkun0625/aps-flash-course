@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>APS 刷课 · 讲给你听</title>
+<style>
+:root{
+  --bg:#08090f;--panel:#14151f;--panel2:#1c1d2a;--line:#2a2b3a;
+  --txt:#f2f3f8;--dim:#8b8d9e;--dim2:#5d5f70;
+  --acc:#7c8cff;--acc2:#ff8fb1;--gold:#ffd76a;--cyan:#63e6d4;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none}
+#app{height:100%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 20% 0%,#181a2b 0%,#08090f 55%)}
+.phone{position:relative;width:100%;height:100%;max-width:460px;max-height:920px;
+  background:#000;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.7)}
+@media(min-width:520px){.phone{border-radius:26px;height:calc(100% - 32px)}}
+
+.topbar{position:absolute;top:0;left:0;right:0;height:56px;z-index:30;
+  display:flex;align-items:center;gap:10px;padding:8px 16px;
+  background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)}
+.course-badge{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.cdot{width:9px;height:9px;border-radius:50%;background:var(--acc);flex:none;box-shadow:0 0 10px var(--acc)}
+.cname{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat{font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:2px 7px;flex:none}
+.top-spacer{flex:1}
+.timer-pill{font-size:11px;color:var(--gold);border:1px solid rgba(255,215,106,.35);
+  border-radius:12px;padding:3px 9px;display:none}
+.timer-pill.on{display:block}
+
+.stagebar{position:absolute;top:56px;left:0;right:0;z-index:25;display:flex;justify-content:center;gap:6px;padding:4px 0}
+.stg{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--dim2);padding:3px 9px;border-radius:12px;
+  background:rgba(255,255,255,.04);transition:all .3s}
+.stg i{width:5px;height:5px;border-radius:50%;background:var(--dim2)}
+.stg.on{color:#fff;background:rgba(124,140,255,.22)}
+.stg.on i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.stg.done{color:var(--cyan)}
+.stg.done i{background:var(--cyan)}
+
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.video{position:relative;height:100%;scroll-snap-align:start;overflow:hidden}
+.bg{position:absolute;inset:0}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35}
+.vignette{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,transparent 18%,transparent 60%,rgba(0,0,0,.8) 100%)}
+
+.stage{position:absolute;left:0;right:0;top:100px;bottom:180px;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 34px;text-align:center;overflow:hidden}
+
+.hookwrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.qmark{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;
+  box-shadow:0 0 30px rgba(255,215,106,.18)}
+.hooktxt{font-size:21px;line-height:1.7;font-weight:700;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+
+.lesson-title{font-size:15px;color:var(--gold);font-weight:700;margin-bottom:20px;line-height:1.5}
+.lyrics{height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%}
+.lyr{font-size:15px;line-height:1.6;color:rgba(255,255,255,.3);transition:all .35s cubic-bezier(.2,.8,.2,1);padding:3px 8px;max-width:100%}
+.lyr.prev{font-size:16px;color:rgba(255,255,255,.48)}
+.lyr.next{font-size:16px;color:rgba(255,255,255,.4)}
+.lyr.cur{font-size:23px;font-weight:800;color:#fff;line-height:1.5;
+  text-shadow:0 0 24px rgba(124,140,255,.75),0 3px 14px rgba(0,0,0,.7);transform:scale(1.03);padding:8px 12px;margin:5px 0}
+.lyr.cur.long{font-size:18px;line-height:1.55}
+.lyr.cur.xlong{font-size:15px;line-height:1.5}
+.lyr.blank{visibility:hidden;font-size:16px}
+
+.pointrate{font-size:12px;color:var(--cyan);font-weight:700;letter-spacing:2px;margin-bottom:14px}
+.pointlist{width:100%;display:flex;flex-direction:column;gap:9px}
+.point{display:flex;align-items:flex-start;gap:9px;text-align:left;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px 13px;opacity:.45;transition:all .3s}
+.point.on{opacity:1;background:rgba(99,230,212,.14);border-color:var(--cyan);transform:scale(1.02)}
+.ptag{font-size:9px;color:var(--cyan);border:1px solid rgba(99,230,212,.4);border-radius:6px;padding:2px 6px;flex:none;margin-top:2px}
+.ptxt{font-size:14px;line-height:1.6;color:#fff}
+
+.outrowrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.okmark{width:58px;height:58px;border-radius:50%;border:2px solid var(--cyan);color:var(--cyan);
+  display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;box-shadow:0 0 28px rgba(99,230,212,.18)}
+.outrotxt{font-size:19px;line-height:1.7;font-weight:600;color:#fff}
+.nexttip{font-size:12px;color:var(--dim);margin-top:6px}
+
+.guide-wrap,.recap-wrap{width:100%;max-width:400px}
+.g-title{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+.g-badge{display:inline-block;font-size:10px;color:var(--gold);border:1px solid rgba(255,215,106,.4);border-radius:12px;padding:3px 10px;margin-bottom:18px}
+.g-essence{font-size:14px;line-height:1.8;color:#e8e9f2;background:rgba(255,255,255,.05);
+  border-left:3px solid var(--acc);border-radius:8px;padding:12px 14px;text-align:left;margin-bottom:16px}
+.g-sub{font-size:11px;color:var(--dim);letter-spacing:1px;margin-bottom:10px;text-align:left}
+.g-q{font-size:13px;color:#cdd4ff;line-height:1.9;text-align:left;padding-left:10px}
+.g-q:before{content:'· ';color:var(--acc)}
+.g-foot{font-size:11px;color:var(--dim2);margin-top:18px;line-height:1.7}
+.recap-txt{font-size:15px;line-height:2;color:#eef0fa;text-align:left}
+.recap-mark{font-size:30px;color:var(--cyan);margin-bottom:14px}
+
+.side{position:absolute;right:14px;bottom:150px;z-index:20;display:flex;flex-direction:column;gap:20px;align-items:center}
+.sbtn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:rgba(255,255,255,.85)}
+.sbtn .ico{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:20px;
+  border:1px solid rgba(255,255,255,.12);transition:transform .2s}
+.sbtn:active .ico{transform:scale(.88)}
+.sbtn.on .ico{background:rgba(255,143,177,.3);border-color:var(--acc2)}
+
+.bottominfo{position:absolute;left:0;right:0;bottom:96px;z-index:15;padding:0 20px}
+.meta-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);margin-bottom:10px}
+.meta-line b{color:#fff;font-size:12px}
+.pbar{height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--cyan));transition:width .2s linear}
+
+.controls{position:absolute;left:0;right:0;bottom:0;height:86px;z-index:30;
+  display:flex;align-items:center;justify-content:space-around;padding:6px 10px 10px;
+  background:linear-gradient(180deg,transparent,rgba(8,9,15,.96) 38%);border-top:1px solid rgba(255,255,255,.06)}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:48px}
+.ctrl button{width:38px;height:38px;border-radius:12px;background:var(--panel2);
+  display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid var(--line)}
+.ctrl button:active{background:var(--panel);transform:scale(.94)}
+.ctrl span{font-size:9px;color:var(--dim)}
+.ctrl.play button{width:52px;height:52px;border-radius:50%;font-size:22px;
+  background:linear-gradient(135deg,var(--acc),#5a6bff);border:0;box-shadow:0 6px 22px rgba(124,140,255,.45)}
+
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:absolute;left:0;right:0;bottom:0;z-index:50;max-height:78%;
+  background:var(--panel);border-radius:20px 20px 0 0;transform:translateY(105%);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:translateY(0)}
+.dh{padding:16px 20px 12px;border-bottom:1px solid var(--line);flex:none}
+.dh h3{font-size:15px;margin-bottom:4px}
+.dh p{font-size:11px;color:var(--dim)}
+.dbody{overflow-y:auto;padding:10px 12px 24px}
+.group{margin-bottom:14px}
+.gtitle2{font-size:11px;color:var(--acc);font-weight:700;padding:6px 8px;letter-spacing:1px}
+.citem{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;margin-bottom:4px;background:var(--panel2);border:1px solid transparent}
+.citem.cur{border-color:var(--acc);background:rgba(124,140,255,.12)}
+.ci-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;color:#fff}
+.ci-tx{flex:1;min-width:0}
+.ci-tx b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-tx small{font-size:10px;color:var(--dim)}
+.ci-bar{width:44px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;flex:none}
+.ci-bar>i{display:block;height:100%;background:var(--cyan)}
+.ci-arrow{font-size:12px;color:var(--dim);transition:transform .25s;flex:none}
+.citem.open .ci-arrow{transform:rotate(90deg)}
+.lessons{display:none;padding:2px 8px 10px 18px}
+.citem.open + .lessons{display:block}
+.litem{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;margin-bottom:2px;
+  background:rgba(255,255,255,.03);border:1px solid transparent;font-size:12px}
+.litem.cur{background:rgba(124,140,255,.16);border-color:var(--acc)}
+.litem .ln{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.09);
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--dim);flex:none}
+.litem.cur .ln{background:var(--acc);color:#fff}
+.litem .lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe1ee}
+.litem .ld{font-size:9px;color:var(--dim2);flex:none}
+.litem.known .ld{color:var(--cyan)}
+.dh .tabs{display:flex;gap:6px;margin-top:10px}
+.dh .tab{font-size:11px;padding:4px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.dh .tab.on{background:rgba(124,140,255,.2);border-color:var(--acc);color:#fff}
+
+.sheet{position:absolute;left:12px;right:12px;bottom:96px;z-index:45;
+  background:rgba(20,21,31,.98);border:1px solid var(--line);border-radius:16px;
+  padding:18px;max-height:55%;overflow-y:auto;transform:translateY(20px);opacity:0;
+  pointer-events:none;transition:all .25s;backdrop-filter:blur(10px)}
+.sheet.on{transform:translateY(0);opacity:1;pointer-events:auto}
+.sheet h4{font-size:13px;color:var(--gold);margin-bottom:10px}
+.sheet p{font-size:13px;line-height:1.85;color:#e8e9f2}
+
+.intro{position:absolute;inset:0;z-index:80;background:linear-gradient(160deg,#151834,#08090f 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center}
+.intro.hide{display:none}
+.intro .logo{font-size:46px;margin-bottom:18px}
+.intro h1{font-size:26px;margin-bottom:10px;letter-spacing:1px}
+.intro .sub{font-size:14px;color:var(--dim);line-height:1.8;margin-bottom:26px}
+.intro .sub em{color:var(--gold);font-style:normal}
+.intro .steps{font-size:12px;color:#cdd4ff;line-height:2.1;margin-bottom:28px;text-align:left;
+  background:rgba(255,255,255,.05);border-radius:14px;padding:14px 20px}
+.startbtn{padding:14px 40px;border-radius:28px;font-size:15px;font-weight:700;
+  background:linear-gradient(135deg,var(--acc),#5a6bff);color:#fff;box-shadow:0 8px 30px rgba(124,140,255,.5)}
+.intro .tip{font-size:11px;color:var(--dim2);margin-top:20px;line-height:1.7}
+.kbd{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--dim);font-size:10px}
+.toast{position:absolute;top:112px;left:50%;transform:translateX(-50%) translateY(-10px);
+  z-index:90;background:rgba(20,21,31,.95);border:1px solid var(--line);border-radius:20px;
+  padding:8px 18px;font-size:12px;opacity:0;pointer-events:none;transition:all .25s;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="phone" id="phone">
+  <div class="topbar">
+    <div class="course-badge" id="topCourse"><span class="cdot"></span><span class="cname" id="topName">—</span><span style="font-size:9px;color:var(--dim)">▾</span></div>
+    <span class="cat" id="topCat">—</span>
+    <div class="top-spacer"></div>
+    <span class="timer-pill" id="timerPill">定时 00:00</span>
+  </div>
+  <div class="stagebar" id="stagebar">
+    <div class="stg" data-st="hook"><i></i>引入</div>
+    <div class="stg" data-st="script"><i></i>讲解</div>
+    <div class="stg" data-st="points"><i></i>板书</div>
+    <div class="stg" data-st="outro"><i></i>收束</div>
+  </div>
+  <div class="feed" id="feed"></div>
+  <div class="side">
+    <button class="sbtn" id="btnKnown"><span class="ico">✓</span><span>已掌握</span></button>
+    <button class="sbtn" id="btnStar"><span class="ico">★</span><span>待复习</span></button>
+    <button class="sbtn" id="btnReplay"><span class="ico">↻</span><span>重听</span></button>
+  </div>
+  <div class="bottominfo">
+    <div class="meta-line"><span id="cntLine">—</span><b id="pctLine">0%</b></div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+  </div>
+  <div class="controls">
+    <div class="ctrl" id="btnDrawer"><button>☰</button><span>选课</span></div>
+    <div class="ctrl" id="btnPrev"><button>⏮</button><span>上一条</span></div>
+    <div class="ctrl play" id="btnPlay"><button>▶</button></div>
+    <div class="ctrl" id="btnNext"><button>⏭</button><span>下一条</span></div>
+    <div class="ctrl" id="btnRate"><button>1.0×</button><span>语速</span></div>
+    <div class="ctrl" id="btnTimer"><button>⏱</button><span>定时</span></div>
+  </div>
+  <div class="mask" id="mask"></div>
+  <div class="drawer" id="drawer">
+    <div class="dh"><h3>课程目录 · 自由跳转</h3><p>点科目展开，可直达任意一讲</p>
+      <div class="tabs"><div class="tab on" data-f="all">全部</div><div class="tab" data-f="star">仅待复习</div><div class="tab" data-f="known">仅已掌握</div></div>
+    </div>
+    <div class="dbody" id="dbody"></div>
+  </div>
+  <div class="sheet" id="sheet"><h4>本讲完整讲解</h4><p id="sheetText"></p></div>
+  <div class="intro" id="intro">
+    <div class="logo">🎧</div>
+    <h1>APS 刷课 · 讲给你听</h1>
+    <div class="sub">像刷短视频一样上课，自动朗读、字幕跟读<br><em>每讲四步：引入 → 讲解 → 板书 → 收束</em></div>
+    <div class="steps">① 每门课先看<b>导览</b>，建立全局框架<br>② 逐条学，重点数字自动做成<b>板书</b><br>③ 读完自动进入下一条，末尾有<b>全课总结</b></div>
+    <button class="startbtn" id="startBtn">开始上课</button>
+    <div class="tip"><span class="kbd">↑↓</span> 切换 · <span class="kbd">空格</span> 播放暂停 · 建议戴耳机</div>
+  </div>
+  <div class="toast" id="toast"></div>
+ </div>
+</div>
+<script>
+const DATA=__SWIPE_DATA__;
+const LS='aps_swipe_v2';
+let saved={};try{saved=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){saved={}}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(saved))}catch(e){}};
+let courseIdx=0,cardIdx=0;
+let playing=false,rate=1.0,timerLeft=0,timerId=null;
+let sentToken=0,guardT=null,stage='idle',curSent=-1,curPoint=-1;
+let pausedAt=null;   // 暂停断点：{course,card,stage,curSent,curPoint}
+let synth=window.speechSynthesis,voices=[],useTTS=!!synth;
+const $=id=>document.getElementById(id),F=$('feed');
+const CCOLORS=[['#3a4a9e','#7c8cff'],['#8e3c6a','#ff8fb1'],['#2b7a6e','#63e6d4'],
+               ['#9a6b2f','#ffd76a'],['#5b4a9e','#b39bff'],['#3c6a9e','#7bb8ff']];
+const STAGES=['hook','script','points','outro'];
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function loadVoices(){if(!synth)return;const all=synth.getVoices();voices=all.filter(v=>/zh|cmn|han/i.test(v.lang+' '+v.name));if(!voices.length)voices=all.filter(v=>/^zh/i.test(v.lang))}
+loadVoices();if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadVoices;
+
+function nCards(ci){return DATA.courses[ci].cards.length+2}
+function getCard(ci,ki){
+  const c=DATA.courses[ci];
+  if(ki===0)return{type:'guide',text:c.guide,essence:c.essence,questions:c.questions,name:c.name,n:c.cards.length};
+  if(ki===c.cards.length+1)return{type:'recap',text:c.recap,name:c.name};
+  return Object.assign({type:'lesson'},c.cards[ki-1]);
+}
+function label(ci,ki){
+  const c=DATA.courses[ci];
+  if(ki===0)return'课程导览';
+  if(ki===c.cards.length+1)return'全课总结';
+  return'第 '+ki+' / '+c.cards.length+' 讲';
+}
+
+function buildFeed(){
+  F.innerHTML='';
+  DATA.courses.forEach((c,ci)=>{
+    const total=nCards(ci);
+    for(let ki=0;ki<total;ki++){
+      const col=CCOLORS[ci%CCOLORS.length],card=getCard(ci,ki);
+      const v=document.createElement('div');v.className='video';v.dataset.ci=ci;v.dataset.ki=ki;
+      v.innerHTML='<div class="bg" style="background:linear-gradient(165deg,'+col[0]+' 0%,#10121e 62%,#05060b 100%)"></div>'+
+        '<div class="glow" style="width:300px;height:300px;background:'+col[1]+';top:-80px;right:-90px"></div>'+
+        '<div class="glow" style="width:250px;height:250px;background:'+col[1]+';bottom:-110px;left:-90px;opacity:.2"></div>'+
+        '<div class="vignette"></div><div class="stage" data-slot="'+ci+'-'+ki+'"></div>';
+      renderIdle(v.querySelector('.stage'),card);
+      F.appendChild(v);
+    }
+  });
+  F.addEventListener('scroll',()=>{clearTimeout(F._t);F._t=setTimeout(detectCurrent,90)});
+}
+function slot(ci,ki){return document.querySelector('.stage[data-slot="'+ci+'-'+ki+'"]')}
+function renderIdle(el,card){
+  if(!el)return;
+  if(card.type==='guide'){
+    el.innerHTML='<div class="guide-wrap"><div class="g-title">'+esc(card.name)+'</div>'+
+      '<span class="g-badge">课程导览 · '+card.n+' 讲</span>'+
+      '<div class="g-essence">'+esc(card.essence)+'</div>'+
+      '<div class="g-sub">这门课要回答的问题</div>'+
+      '<div class="g-q">'+(card.questions||[]).map(esc).join('<br>')+'</div>'+
+      '<div class="g-foot">接下来按主线逐条展开，重点数字单独做成板书。</div></div>';
+  }else if(card.type==='recap'){
+    el.innerHTML='<div class="recap-wrap"><div class="recap-mark">✦</div>'+
+      '<div class="g-title" style="font-size:22px">全课总结</div>'+
+      '<span class="g-badge">'+esc(card.name)+'</span>'+
+      '<div class="recap-txt">'+esc(card.text)+'</div></div>';
+  }else{
+    el.innerHTML='<div class="hookwrap"><div class="qmark">?</div>'+
+      '<div class="hooktxt" style="font-size:19px">'+esc(card.title)+'</div>'+
+      '<div style="font-size:11px;color:var(--dim)">点击播放，开始这一讲</div></div>';
+  }
+}
+
+function stopSpeech(){
+  sentToken++;
+  if(guardT){clearTimeout(guardT);guardT=null}
+  try{if(synth)synth.cancel()}catch(e){}
+}
+function speak(text,done,token){
+  if(token!==sentToken)return;
+  const ms=Math.max(1000,text.length*200/rate);
+  let myTimer=null,fired=false;
+  // 只有"当前仍归我管"的回调才生效：杜绝旧 onend 迟到清掉新计时器、重复推进
+  const finish=()=>{
+    if(fired||guardT!==myTimer)return;
+    fired=true;guardT=null;
+    if(token===sentToken)done();
+  };
+  myTimer=setTimeout(finish,ms);guardT=myTimer;
+  if(useTTS&&voices.length){
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN';u.rate=rate;u.pitch=1;u.voice=voices[0];
+    u.onend=finish;u.onerror=finish;
+    try{synth.speak(u)}catch(e){}
+  }
+}
+function setStage(st){
+  stage=st;
+  const isLesson=getCard(courseIdx,cardIdx).type==='lesson';
+  document.querySelectorAll('.stg').forEach(e=>{
+    const s=e.dataset.st,idx=STAGES.indexOf(s),cur=STAGES.indexOf(st);
+    e.classList.toggle('on',isLesson&&s===st);
+    e.classList.toggle('done',isLesson&&idx>=0&&idx<cur);
+  });
+}
+function clearStages(){document.querySelectorAll('.stg').forEach(e=>e.classList.remove('on','done'))}
+
+function resumePoint(){   // 取断点（仅在课程/讲一致时有效）
+  if(pausedAt&&pausedAt.course===courseIdx&&pausedAt.card===cardIdx)return pausedAt;
+  return null;
+}
+function run(restore){
+  if(!playing)return;
+  const card=getCard(courseIdx,cardIdx),token=++sentToken;
+  const rp=restore&&resumePoint();
+  curSent=rp?rp.curSent:-1;curPoint=rp?rp.curPoint:-1;
+  if(card.type==='guide'||card.type==='recap'){
+    stage='idle';clearStages();
+    speak(card.text,()=>{
+      if(!playing)return;
+      if(card.type==='guide')setTimeout(()=>go(cardIdx+1,true),900);
+      else{playing=false;updatePlayBtn();toast('这门课刷完了')}
+    },token);
+    return;
+  }
+  if(rp&&rp.stage&&STAGES.indexOf(rp.stage)>=0){
+    // 精确恢复到暂停时的阶段与进度
+    const st=rp.stage;
+    if(st==='hook'){runStage('hook',token)}
+    else if(st==='script'){setStage('script');runSentence(Math.max(0,rp.curSent),token)}
+    else if(st==='points'){setStage('points');runPoint(Math.max(0,rp.curPoint),token)}
+    else if(st==='outro'){runStage('outro',token)}
+    else runStage('hook',token);
+  }else{
+    runStage('hook',token);
+  }
+}
+function runStage(st,token){
+  if(!playing||token!==sentToken)return;
+  const card=getCard(courseIdx,cardIdx);
+  setStage(st);
+  if(st==='hook'){
+    const el=slot(courseIdx,cardIdx);
+    if(el)el.innerHTML='<div class="hookwrap"><div class="qmark">?</div><div class="hooktxt">'+esc(card.hook)+'</div></div>';
+    speak(card.hook,()=>runStage('script',token),token);
+  }else if(st==='script'){
+    runSentence(0,token);
+  }else if(st==='points'){
+    if(card.points&&card.points.length)runPoint(0,token);else runStage('outro',token);
+  }else if(st==='outro'){
+    const el=slot(courseIdx,cardIdx);
+    if(el)el.innerHTML='<div class="outrowrap"><div class="okmark">✓</div><div class="outrotxt">'+esc(card.outro)+'</div>'+
+      (card.next?'<div class="nexttip">接着看：'+esc(card.next)+'</div>':'')+'</div>';
+    speak(card.outro,onCardFinish,token);
+  }
+}
+function runSentence(si,token){
+  if(!playing||token!==sentToken)return;
+  const card=getCard(courseIdx,cardIdx);
+  if(si>=card.sents.length){runStage('points',token);return}
+  curSent=si;renderLyrics(card,si);
+  speak(card.sents[si],()=>runSentence(si+1,token),token);
+}
+function renderLyrics(card,cur){
+  const el=slot(courseIdx,cardIdx),ss=card.sents;if(!el)return;
+  const mk=(txt,cls,i)=>'<div class="lyr '+cls+'" data-si="'+i+'">'+esc(txt)+'</div>';
+  const clen=cur>=0?(ss[cur]||'').length:0;
+  const ccls='cur'+(cur>=0?'':' blank')+(clen>36?' xlong':clen>24?' long':'');
+  el.innerHTML='<div class="lesson-title">'+esc(card.title)+'</div><div class="lyrics">'+
+    mk(cur>0?ss[cur-1]:'','prev'+(cur>0?'':' blank'),cur-1)+
+    mk(cur>=0?ss[cur]||'':'',ccls,cur)+
+    mk(cur<ss.length-1?ss[cur+1]:'','next'+(cur<ss.length-1?'':' blank'),cur+1)+'</div>';
+  el.querySelectorAll('.lyr').forEach(n=>n.onclick=()=>{
+    const i=+n.dataset.si;if(i<0||!playing)return;stopSpeech();runSentence(i,++sentToken);
+  });
+}
+function runPoint(pi,token){
+  if(!playing||token!==sentToken)return;
+  const card=getCard(courseIdx,cardIdx);
+  if(pi>=card.points.length){runStage('outro',token);return}
+  curPoint=pi;
+  const el=slot(courseIdx,cardIdx);if(!el)return;
+  el.innerHTML='<div class="pointrate">板 书 重 点</div><div class="pointlist">'+
+    card.points.map((p,i)=>'<div class="point '+(i===pi?'on':'')+'"><span class="ptag">'+esc(p.tag)+'</span><span class="ptxt">'+esc(p.text)+'</span></div>').join('')+'</div>';
+  speak(card.points[pi].text,()=>runPoint(pi+1,token),token);
+}
+function onCardFinish(){
+  if(!playing)return;
+  if(cardIdx<nCards(courseIdx)-1)go(cardIdx+1,true);
+  else if(courseIdx<DATA.courses.length-1){toast('本课结束，进入下一门');selectCourse(courseIdx+1,0)}
+  else{playing=false;updatePlayBtn()}
+}
+
+function detectCurrent(){
+  const vs=[...F.querySelectorAll('.video')];
+  let best=0,bd=1e9,mid=F.scrollTop+F.clientHeight/2;
+  vs.forEach((v,i)=>{const d=Math.abs(v.offsetTop+v.offsetHeight/2-mid);if(d<bd){bd=d;best=i}});
+  const ci=+vs[best].dataset.ci,ki=+vs[best].dataset.ki;
+  if(ci!==courseIdx||ki!==cardIdx){
+    courseIdx=ci;cardIdx=ki;pausedAt=null;stopSpeech();stage='idle';curSent=-1;curPoint=-1;clearStages();
+    updateMeta();saveProgress();
+    if(playing)run();else renderIdle(slot(ci,ki),getCard(ci,ki));
+  }
+}
+function go(ki,scroll){
+  ki=Math.max(0,Math.min(nCards(courseIdx)-1,ki));cardIdx=ki;pausedAt=null;stopSpeech();
+  stage='idle';curSent=-1;curPoint=-1;
+  if(scroll){const v=F.querySelector('.video[data-ci="'+courseIdx+'"][data-ki="'+ki+'"]');if(v)F.scrollTo({top:v.offsetTop,behavior:'smooth'})}
+  clearStages();updateMeta();saveProgress();
+  if(playing)setTimeout(()=>run(),scroll?420:40);else renderIdle(slot(courseIdx,ki),getCard(courseIdx,ki));
+}
+function selectCourse(ci,ki){
+  courseIdx=ci;cardIdx=(ki===undefined?0:ki);pausedAt=null;stopSpeech();stage='idle';curSent=-1;curPoint=-1;
+  const v=F.querySelector('.video[data-ci="'+ci+'"][data-ki="'+cardIdx+'"]');if(v)F.scrollTop=v.offsetTop;
+  $('sheet').classList.remove('on');closeDrawer();updateMeta();buildDrawer();clearStages();
+  if(playing)setTimeout(()=>run(),140);
+}
+
+function saveProgress(){
+  const k=DATA.courses[courseIdx].name;
+  saved[k]=Object.assign({},saved[k],{i:Math.max(1,Math.min(cardIdx,nCards(courseIdx)-1)),rate:rate});save();
+}
+function updateMeta(){
+  const c=DATA.courses[courseIdx],n=c.cards.length,ki=cardIdx;
+  $('topName').textContent=c.name;$('topCat').textContent=c.folder;
+  $('cntLine').textContent=label(courseIdx,ki);
+  const real=ki===0?0:ki===n+1?100:Math.round(ki/n*100);
+  $('pctLine').textContent=real+'%';$('pbarFill').style.width=real+'%';
+  const st=saved[c.name]||{},id=c.name+'#'+String(Math.max(0,ki-1)).padStart(2,'0');
+  $('btnKnown').classList.toggle('on',!!st.known&&st.known.indexOf(id)>=0);
+  $('btnStar').classList.toggle('on',!!st.star&&st.star.indexOf(id)>=0);
+  const isLesson=getCard(courseIdx,ki).type==='lesson';
+  $('btnKnown').style.opacity=isLesson?1:.45;$('btnStar').style.opacity=isLesson?1:.45;
+}
+
+let drawerFilter='all',openCourse=-1;
+function buildDrawer(){
+  const d=$('dbody');d.innerHTML='';let last='';
+  DATA.courses.forEach((c,ci)=>{
+    // 筛选：只显示含待复习/已掌握讲的科目
+    if(drawerFilter!=='all'){
+      const st=saved[c.name]||{},arr=st[drawerFilter]||[];
+      if(!arr.length)return;
+    }
+    if(c.folder!==last){last=c.folder;const g=document.createElement('div');g.className='gtitle2';g.textContent=c.folder;d.appendChild(g)}
+    const st=saved[c.name]||{},col=CCOLORS[ci%CCOLORS.length];
+    const isOpen=(openCourse===ci)||(openCourse===-1&&ci===courseIdx);
+    const it=document.createElement('div');it.className='citem'+(ci===courseIdx?' cur':'')+(isOpen?' open':'');
+    const done=Math.min(c.cards.length,Math.max(0,(st.i||1)-1));
+    it.innerHTML='<div class="ci-ic" style="background:linear-gradient(135deg,'+col[0]+','+col[1]+')">'+c.short[0]+'</div>'+
+      '<div class="ci-tx"><b>'+c.name+'</b><small>'+c.cards.length+' 讲 · 上次第 '+Math.max(1,(st.i||1))+' 讲</small></div>'+
+      '<div class="ci-bar"><i style="width:'+(done/c.cards.length*100)+'%"></i></div><span class="ci-arrow">›</span>';
+    it.onclick=()=>{openCourse=(isOpen&&openCourse===ci)?-2:ci;buildDrawer()};
+    d.appendChild(it);
+    if(isOpen){
+      const box=document.createElement('div');box.className='lessons';
+      const items=[{ki:0,name:'课程导览',tag:'览'}];
+      c.cards.forEach((k,i)=>items.push({ki:i+1,name:'第'+(i+1)+'讲 · '+k.title,tag:String(i+1)}));
+      items.push({ki:c.cards.length+1,name:'全课总结',tag:'总'});
+      items.forEach(o=>{
+        if(!isOpen)return;
+        const id=c.name+'#'+String(Math.max(0,o.ki-1)).padStart(2,'0');
+        const known=(st.known||[]).indexOf(id)>=0,star=(st.star||[]).indexOf(id)>=0;
+        if(drawerFilter==='star'&&!star)return;
+        if(drawerFilter==='known'&&!known)return;
+        const li=document.createElement('div');
+        li.className='litem'+(o.ki===cardIdx&&ci===courseIdx?' cur':'')+(known?' known':'');
+        li.innerHTML='<span class="ln">'+o.tag+'</span><span class="lt">'+esc(o.name)+'</span>'+
+          '<span class="ld">'+(star?'★ ':known?'✓ ':'')+(o.ki===cardIdx&&ci===courseIdx?'播放中':'')+'</span>';
+        li.onclick=()=>selectCourse(ci,o.ki);
+        box.appendChild(li);
+      });
+      d.appendChild(box);
+    }
+  });
+  if(!d.children.length){d.innerHTML='<div style="text-align:center;color:var(--dim);padding:40px 0;font-size:13px">还没有标记的讲，切回「全部」看看</div>'}
+}
+document.querySelectorAll('.dh .tab').forEach(t=>t.onclick=()=>{
+  drawerFilter=t.dataset.f;document.querySelectorAll('.dh .tab').forEach(x=>x.classList.toggle('on',x===t));buildDrawer();
+});
+function openDrawer(){openCourse=-1;buildDrawer();$('drawer').classList.add('on');$('mask').classList.add('on')}
+function closeDrawer(){$('drawer').classList.remove('on');$('mask').classList.remove('on')}
+
+function updatePlayBtn(){$('btnPlay').querySelector('button').textContent=playing?'❚❚':'▶'}
+function togglePlay(){
+  if(playing){
+    // 暂停：抓断点（阶段+句/板书进度），再停
+    pausedAt={course:courseIdx,card:cardIdx,stage:stage,curSent:curSent,curPoint:curPoint};
+    playing=false;updatePlayBtn();stopSpeech();clearStages();
+    toast('已暂停，点继续接着听');
+  }else{
+    playing=true;updatePlayBtn();run(true);   // 精确从断点恢复
+  }
+}
+$('btnPlay').onclick=togglePlay;
+$('btnPrev').onclick=()=>go(cardIdx-1,true);
+$('btnNext').onclick=()=>go(cardIdx+1,true);
+$('btnDrawer').onclick=openDrawer;$('topCourse').onclick=openDrawer;$('mask').onclick=closeDrawer;
+$('sheet').onclick=()=>$('sheet').classList.remove('on');
+$('btnReplay').onclick=()=>{if(getCard(courseIdx,cardIdx).type!=='lesson')return;stopSpeech();playing=true;updatePlayBtn();run()};
+$('btnRate').onclick=()=>{
+  const arr=[0.75,1,1.25,1.5];rate=arr[(arr.indexOf(rate)+1)%arr.length];
+  $('btnRate').querySelector('button').textContent=rate.toFixed(2).replace(/0$/,'')+'×';
+  if(playing){stopSpeech();run()}saveProgress();toast('语速 '+rate+'×');
+};
+$('btnTimer').onclick=()=>{
+  const opts=[0,15,30,45,60],i=opts.indexOf(timerLeft);timerLeft=opts[(i+1)%opts.length];
+  if(timerId){clearInterval(timerId);timerId=null}
+  const pill=$('timerPill');
+  if(!timerLeft){pill.classList.remove('on');toast('定时已关闭')}
+  else{pill.classList.add('on');toast(timerLeft+' 分钟后自动暂停');
+    timerId=setInterval(()=>{timerLeft--;
+      pill.textContent='定时 '+String(Math.floor(timerLeft/60)).padStart(2,'0')+':'+String(timerLeft%60).padStart(2,'0');
+      if(timerLeft<=0){clearInterval(timerId);timerId=null;playing=false;stopSpeech();updatePlayBtn();pill.classList.remove('on');toast('定时到，已暂停')}
+    },60000)}
+};
+function toggleMark(kind){
+  const c=DATA.courses[courseIdx];if(getCard(courseIdx,cardIdx).type!=='lesson')return;
+  const id=c.name+'#'+String(cardIdx-1).padStart(2,'0'),st=saved[c.name]||(saved[c.name]={});
+  st[kind]=st[kind]||[];const i=st[kind].indexOf(id);
+  if(i>=0){st[kind].splice(i,1);toast(kind==='known'?'取消已掌握':'取消待复习')}
+  else{st[kind].push(id);toast(kind==='known'?'✓ 标记已掌握':'★ 加入待复习')}
+  save();updateMeta();
+}
+$('btnKnown').onclick=()=>toggleMark('known');$('btnStar').onclick=()=>toggleMark('star');
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();go(cardIdx+1,true)}
+  else if(e.key==='ArrowUp'){e.preventDefault();go(cardIdx-1,true)}
+  else if(e.key===' '){e.preventDefault();togglePlay()}
+  else if(e.key==='Escape'){closeDrawer();$('sheet').classList.remove('on')}
+});
+
+$('startBtn').onclick=()=>{
+  $('intro').classList.add('hide');loadVoices();
+  let last=null,lastI=1;
+  DATA.courses.forEach((c,i)=>{if(saved[c.name]&&saved[c.name].i!==undefined){last=i;lastI=saved[c.name].i}});
+  if(last!==null){courseIdx=last;cardIdx=Math.min(lastI,nCards(last)-1);
+    const v=F.querySelector('.video[data-ci="'+last+'"][data-ki="'+cardIdx+'"]');if(v)F.scrollTop=v.offsetTop;
+    if(saved[DATA.courses[last].name].rate){rate=saved[DATA.courses[last].name].rate;
+      $('btnRate').querySelector('button').textContent=rate.toFixed(2).replace(/0$/,'')+'×'}}
+  updateMeta();playing=true;updatePlayBtn();setTimeout(()=>run(),180);
+  if(!useTTS||!voices.length)toast('无中文语音，将用字幕跟读模式');
+};
+buildFeed();updateMeta();buildDrawer();
+window.__SWIPE={DATA,go,selectCourse,togglePlay,stopSpeech,run,getCard,nCards,
+  get state(){return{courseIdx,cardIdx,playing,rate,stage,curSent,curPoint}},
+  jump:(ci,ki)=>selectCourse(ci,ki)};
+</script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APS 学园 · 分科闯关</title>
+<style>
+:root{
+  --pink:#ff9ec4;--pink-d:#e86a9d;--blue:#8ecdf7;--blue-d:#4a9fd6;--green:#a8e6b8;--green-d:#5cb97a;
+  --yellow:#ffe08a;--yellow-d:#e5b544;--purple:#c9b3f7;--purple-d:#8f6fd6;--ink:#5a4a63;--line:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--ink);user-select:none;
+  background:linear-gradient(170deg,#dff4ff,#ffeaf4 55%,#f3ffe8);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 50px}
+.hud{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#fff;border:4px solid var(--line);border-radius:24px;
+  padding:9px 14px;box-shadow:0 6px 0 rgba(232,106,157,.16);margin-bottom:12px;position:sticky;top:8px;z-index:30}
+.hud .title{font-size:18px;font-weight:900;color:var(--pink-d);letter-spacing:1px}
+.hud .spacer{flex:1}
+.pill{background:#fff3f8;border:3px solid #fff;border-radius:18px;padding:4px 10px;font-size:11.5px;font-weight:800;color:#a06a83}
+.pill b{font-size:14px;color:var(--ink)}
+.btn{border:3px solid #fff;background:var(--pink);color:#fff;padding:8px 14px;border-radius:15px;cursor:pointer;
+  font-size:12.5px;font-weight:900;font-family:inherit;box-shadow:0 4px 0 var(--pink-d);transition:.13s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-d)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blue-d)}
+.btn.green{background:var(--green);color:#3d7a52;box-shadow:0 4px 0 var(--green-d)}
+.btn.yellow{background:var(--yellow);color:#8b6a15;box-shadow:0 4px 0 var(--yellow-d)}
+.btn.gray{background:#eee;color:#9a8fa0;box-shadow:0 4px 0 #d8d0dd}
+.btn.sm{padding:6px 11px;font-size:11px;border-radius:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.screen{display:none;animation:pop .3s ease}.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:#fff;border:4px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 8px 0 rgba(142,205,247,.18);margin-bottom:14px}
+.panel h2{font-size:17px;color:var(--blue-d);margin-bottom:4px}
+.panel .sub{font-size:11.5px;color:#9a8aa8;line-height:1.7;margin-bottom:14px}
+/* 科目卡片 */
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.chip{padding:6px 13px;border:3px solid #fff;border-radius:18px;background:#fff;cursor:pointer;font-size:11.5px;font-weight:800;color:#9a8aa8;box-shadow:0 3px 0 rgba(0,0,0,.05)}
+.chip.on{background:var(--pink);color:#fff;box-shadow:0 3px 0 var(--pink-d)}
+.coursegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:11px}
+.ccard{position:relative;border:4px solid #fff;border-radius:20px;padding:14px;background:linear-gradient(145deg,#fff0f7,#eef8ff);
+  cursor:pointer;transition:.15s;box-shadow:0 5px 0 rgba(232,106,157,.17);color:var(--ink)}
+.ccard:hover{transform:translateY(-4px) rotate(-1deg)}
+.ccard .cn{font-size:14.5px;font-weight:900;line-height:1.4}
+.ccard .cf{font-size:10px;color:#a08fae;margin-top:3px}
+.ccard .cbar{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.ccard .mini{font-size:9.5px;padding:3px 7px;border-radius:10px;color:#fff;font-weight:800}
+.ccard .mini.g{background:var(--green)}.ccard .mini.n{background:var(--yellow);color:#8b6a15}
+.ccard .mini.t{background:var(--blue)}.ccard .mini.f{background:var(--purple)}
+.ccard .prog{height:7px;border-radius:7px;background:#f3e8f5;overflow:hidden;margin-top:10px}
+.ccard .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow))}
+.ccard .pct{font-size:9.5px;color:#a08fae;margin-top:4px}
+/* 科目详情 */
+.detailhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.detailhead svg{width:74px;height:74px;flex:none}
+.detailhead h2{font-size:20px}
+.detailhead .meta{font-size:11px;color:#9a8aa8}
+.intro{background:#fff9e8;border:3px dashed var(--yellow);border-radius:18px;padding:13px 15px;font-size:12px;line-height:1.85;color:#7a6a56;margin-bottom:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.mcard{border:4px solid #fff;border-radius:18px;padding:13px;cursor:pointer;transition:.15s;background:linear-gradient(145deg,#fff,#fff6fb);box-shadow:0 5px 0 rgba(201,179,247,.18)}
+.mcard:hover{transform:translateY(-4px)}
+.mcard .mi{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.mcard h3{font-size:13.5px;margin:9px 0 4px}
+.mcard p{font-size:10.5px;color:#9a8aa8;line-height:1.6}
+.mcard .cnt{font-size:10px;color:var(--c);font-weight:800;margin-top:7px}
+/* 通用答题 */
+.qwrap{max-width:720px;margin:0 auto}
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.qbar .grow{flex:1;height:9px;border-radius:9px;background:#f3e8f5;overflow:hidden;min-width:70px}
+.qbar .grow i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:width .3s}
+.qtext{font-size:clamp(15px,2.2vw,20px);font-weight:800;line-height:1.7;margin:16px 0}
+.qtext small{display:block;font-size:11.5px;color:#9a8aa8;font-weight:400;margin-top:8px}
+.qtext .blank{display:inline-block;min-width:70px;border-bottom:3px dashed var(--yellow-d);color:var(--yellow-d);text-align:center}
+.opts{display:grid;gap:9px}.opts.two{grid-template-columns:repeat(2,1fr)}
+.opt{text-align:left;padding:13px 15px;border:3px solid #fff;border-radius:15px;background:#fff;color:var(--ink);
+  font-size:13.5px;font-weight:700;line-height:1.5;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #e8dce6;transition:.14s}
+.opt:hover:not(:disabled){transform:translateX(4px);box-shadow:0 4px 0 var(--pink)}
+.opt.right{background:#eafff2;box-shadow:0 4px 0 var(--green);color:#2f8f5b}
+.opt.wrong{background:#fff0f3;box-shadow:0 4px 0 var(--red);color:#c53b59}
+.opt:disabled{cursor:default}
+.fb{margin-top:13px;padding:12px 15px;border-radius:14px;font-size:12px;line-height:1.8;display:none;font-weight:600}
+.fb.show{display:block;animation:pop .3s}.fb.good{background:#eafff2;border:3px solid var(--green)}
+.fb.bad{background:#fff0f3;border:3px solid var(--red)}
+.fb b{color:var(--pink-d)}
+.know{background:#f4f0ff;border:3px solid #fff;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.9;margin-top:13px;color:#6b5b7a}
+.know h4{color:var(--purple-d);font-size:12px;margin-bottom:5px}
+.sortbox{display:grid;gap:8px;margin:14px 0}
+.sortitem{background:#fff;border:3px solid #fff;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #e8dce6;display:flex;gap:10px;align-items:center}
+.sortitem .idx{width:26px;height:26px;border-radius:9px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.sortitem.sel{outline:3px solid var(--yellow)}
+.sortitem.ok{background:#eafff2;box-shadow:0 3px 0 var(--green)}
+.sortitem.no{background:#fff0f3;box-shadow:0 3px 0 var(--red)}
+.learn{margin-top:14px}
+.learn .para{background:#fff;border:3px solid #fff;border-left:7px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.9;margin-bottom:9px;color:#6b5b7a}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(90,74,99,.42);backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.dlg{background:#fff;border:5px solid #fff;border-radius:30px;padding:26px 30px;text-align:center;min-width:280px;max-width:92vw;box-shadow:0 12px 0 rgba(232,106,157,.22);animation:pop .35s}
+.dlg .big{font-size:25px;font-weight:900;color:var(--pink-d);margin:8px 0}
+.dlg .txt{font-size:12.5px;color:#9a8aa8;line-height:1.8;margin:12px 0 18px}
+.dlg .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.fx{position:fixed;z-index:99;pointer-events:none;font-size:20px;font-weight:900;color:var(--yellow-d);text-shadow:2px 2px 0 #fff;animation:floating .8s ease forwards}
+@keyframes floating{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:1;transform:translateY(-20px) scale(1.15)}100%{opacity:0;transform:translateY(-70px)}}
+.foot{text-align:center;color:#b4a6bd;font-size:10.5px;margin-top:20px;line-height:1.8}
+@media(max-width:640px){.wrap{padding:10px 9px 40px}.opts.two{grid-template-columns:1fr}.hud{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud">
+    <div class="title">APS 学园 · 分科闯关</div>
+    <div class="pill">已掌握 <b id="hDone">0</b></div>
+    <div class="pill">总进度 <b id="hPct">0%</b></div>
+    <div class="spacer"></div>
+    <button class="btn sm gray" id="resetBtn">重置</button>
+  </div>
+
+  <!-- 科目地图 -->
+  <section class="screen on" id="homeScreen">
+    <div class="panel"><h2>选择科目</h2><div class="sub">每门课是一个独立板块。按你的节奏玩——配对、填空、排序、理解，把知识点一块块啃下来。内容来自你的 APS 中文演讲稿，当作大纲，会按关卡需要补充或浓缩。</div>
+      <div class="filters" id="filters"></div>
+      <div class="coursegrid" id="courseGrid"></div></div>
+    <div class="foot">32 个科目板块 · 概念/数值/术语/流程/英文填空五类细颗粒知识点<br>进度保存在本机浏览器</div>
+  </section>
+
+  <!-- 科目详情 -->
+  <section class="screen" id="detailScreen">
+    <div class="panel"><div class="detailhead"><div id="cMascot"></div><div><h2 id="cName"></h2><div class="meta" id="cMeta"></div></div></div>
+      <div class="intro" id="cIntro"></div>
+      <div class="modes" id="cModes"></div>
+      <div style="margin-top:14px"><button class="btn sm gray" id="backHome">← 全部科目</button></div>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="playScreen">
+    <div class="qwrap">
+      <div class="qbar"><button class="btn sm gray" id="quitBtn">退出</button>
+        <div class="grow"><i id="prog" style="width:0%"></i></div><span class="pill" id="progTxt">0/0</span></div>
+      <div class="panel">
+        <div id="playBody"></div>
+        <div class="fb" id="fb"></div>
+        <div class="know" id="know" style="display:none"></div>
+        <div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
+          <button class="btn primary" id="nextBtn" style="display:none">下一题</button>
+          <button class="btn blue" id="showBtn" style="display:none">看讲解</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
+
+<script>
+const DATA=__DATA__;
+const LS='aps_course_save_v1';
+const $=id=>document.getElementById(id);
+let S,G={};
+const fresh=()=>({done:{},seen:{}});
+function load(){try{const v=JSON.parse(localStorage.getItem(LS));return v?Object.assign(fresh(),v):fresh();}catch(e){return fresh();}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function mask(s){return s.replace(/[A-Za-z][A-Za-z0-9+\-]{2,}|“[^”]+”|\d+(?:\.\d+)?/g,'____');}
+function dlg(h){$('dlg').innerHTML=h;$('modal').classList.add('on');}
+function closeDlg(){$('modal').classList.remove('on');}
+function fx(t){const e=document.createElement('div');e.className='fx';e.textContent=t;
+  e.style.left=(window.innerWidth/2-30)+'px';e.style.top=(window.innerHeight/2)+'px';
+  document.body.appendChild(e);setTimeout(()=>e.remove(),800);}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);}
+
+function mascot(){return '<svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="38" fill="#ffd9b8" stroke="#fff" stroke-width="4"/>'+
+  '<path d="M23 52 Q23 12 60 12 Q97 12 97 52 Q90 30 60 30 Q30 30 23 52Z" fill="#ff9ec4" stroke="#fff" stroke-width="3"/>'+
+  '<circle cx="46" cy="60" r="5" fill="#5a4a63"/><circle cx="74" cy="60" r="5" fill="#5a4a63"/>'+
+  '<circle cx="34" cy="73" r="6" fill="#ff9ec4" opacity=".5"/><circle cx="86" cy="73" r="6" fill="#ff9ec4" opacity=".5"/>'+
+  '<path d="M52 80 q9 11 18 0" stroke="#c66" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';}
+
+/* ---------- 科目地图 ---------- */
+let filter='全部';
+function renderHome(){
+  const fs=['全部',...new Set(DATA.courses.map(c=>c.folder))];
+  $('filters').innerHTML=fs.map(f=>'<div class="chip '+(f===filter?'on':'')+'" data-f="'+esc(f)+'">'+esc(f)+'</div>').join('');
+  $('filters').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;renderHome();});
+  const list=DATA.courses.filter(c=>filter==='全部'||c.folder===filter);
+  $('courseGrid').innerHTML=list.map(c=>{
+    const keys=['concept','number','term','flow','cloze'];
+    const done=keys.filter(k=>S.done[c.name+':'+k]).length;
+    const pct=Math.round(done/keys.length*100);
+    return '<div class="ccard" data-n="'+esc(c.name)+'"><div class="cn">'+esc(c.name)+'</div>'+
+      '<div class="cf">'+esc(c.folder)+' · '+esc(c.intro.slice(0,26))+'…</div>'+
+      '<div class="cbar"><span class="mini g">概念'+c.counts.concept+'</span><span class="mini n">数值'+(c.counts.number+c.counts.cloze)+'</span>'+
+      '<span class="mini t">术语'+c.counts.term+'</span><span class="mini f">流程'+c.counts.flow+'</span></div>'+
+      '<div class="prog"><i style="width:'+pct+'%"></i></div><div class="pct">已通关 '+done+'/5 玩法</div></div>';
+  }).join('');
+  $('courseGrid').querySelectorAll('.ccard').forEach(c=>c.onclick=()=>openCourse(c.dataset.n));
+  const all=DATA.courses.reduce((n,c)=>n+['concept','number','term','flow','cloze'].filter(k=>S.done[c.name+':'+k]).length,0);
+  $('hDone').textContent=all;$('hPct').textContent=Math.round(all/(DATA.courses.length*5)*100)+'%';
+}
+function openCourse(name){
+  const c=DATA.courses.find(x=>x.name===name);G.course=c;
+  $('cMascot').innerHTML=mascot();$('cName').textContent=name;
+  $('cMeta').textContent=c.folder+' · 5 种玩法 · '+Object.values(c.counts).reduce((a,b)=>a+b,0)+' 张卡';
+  $('cIntro').textContent=c.intro;
+  const modes=[
+    {k:'concept',c:'#ff9ec4',ic:'概',t:'概念理解',p:'补全句子里的关键术语，把每个概念讲清楚',n:c.counts.concept},
+    {k:'term',c:'#8ecdf7',ic:'英',t:'中英术语',p:'中文说法 ↔ 英文术语，面试开口不卡壳',n:c.counts.term},
+    {k:'flow',c:'#a8e6b8',ic:'序',t:'主线排序',p:'把课程主线按正确顺序排好，建立整体框架',n:c.counts.flow},
+    {k:'number',c:'#ffe08a',ic:'数',t:'数值填空',p:'句子里的关键数字挖空，重点数值记牢',n:c.counts.number},
+    {k:'cloze',c:'#c9b3f7',ic:'EN',t:'英文数值',p:'英文原句挖数字，练英文表达与数值',n:c.counts.cloze},
+  ];
+  $('cModes').innerHTML=modes.map(m=>'<div class="mcard" data-k="'+m.k+'" style="--c:'+m.c+'">'+
+    '<div class="mi">'+m.ic+'</div><h3>'+m.t+(S.done[name+':'+m.k]?' ✓':'')+'</h3><p>'+m.p+'</p>'+
+    '<div class="cnt">'+(m.n?m.n+' 张卡':'本课暂无，已自动跳过')+'</div></div>').join('');
+  $('cModes').querySelectorAll('.mcard').forEach(el=>el.onclick=()=>{
+    const m=modes.find(x=>x.k===el.dataset.k);
+    if(!m.n){alert('这门课没有这类卡，试试其他玩法～');return;}
+    startPlay(m.k,m.t);
+  });
+  show('detailScreen');
+}
+
+/* ---------- 五种玩法 ---------- */
+function startPlay(kind,title){
+  const c=G.course,src=c[kind];
+  let q;
+  if(kind==='flow'){
+    q=[{items:shuffle(src).slice(0,Math.min(6,src.length)).sort((a,b)=>a.order-b.order)}];
+  }else{
+    q=shuffle(src).slice(0,Math.min(10,src.length));
+  }
+  G={kind:kind,title:title,course:c,q:q,idx:0,ok:0,bad:0,locked:false,answered:false};
+  show('playScreen');render();
+}
+function render(){
+  const it=G.q[G.idx],b=$('playBody');G.locked=false;G.answered=false;
+  $('fb').className='fb';$('fb').innerHTML='';$('know').style.display='none';
+  $('nextBtn').style.display='none';$('showBtn').style.display='none';
+  $('prog').style.width=(G.idx/G.q.length*100)+'%';
+  $('progTxt').textContent=(G.idx+1)+'/'+G.q.length;
+  let html='';
+  if(G.kind==='flow'){
+    const items=it.items;
+    G.flowOrder=shuffle(items);
+    html='<div class="qtext">把这门课的主线按正确顺序排好<small>点选你认为正确的先后顺序</small></div>'+
+      '<div class="sortbox" id="sortBox">'+G.flowOrder.map((x,i)=>
+        '<div class="sortitem" data-i="'+i+'"><span class="idx">'+(i+1)+'</span><span>'+esc(x.text)+'</span></div>').join('')+'</div>'+
+      '<div class="qtext" style="font-size:12px;color:#9a8aa8">你选的顺序：<b id="myOrder">还没选</b></div>';
+    b.innerHTML=html;
+    G.pickSeq=[];
+    G.flowOrder.forEach((x,i)=>{
+      b.querySelectorAll('.sortitem')[i].onclick=()=>{
+        if(G.locked)return;
+        G.pickSeq.push(i);
+        b.querySelectorAll('.sortitem')[i].classList.add('sel');
+        $('myOrder').textContent=G.pickSeq.map((n,j)=>(j+1)+'→'+(G.flowOrder[n].order+1)).join(' ');
+        if(G.pickSeq.length===G.flowOrder.length)checkFlow();
+      };
+    });
+    return;
+  }
+  let opts=[],ans,explain;
+  if(G.kind==='concept'){
+    ans=it.answer;
+    html='<div class="qtext">补全这句话里的关键术语：<br><span style="color:#9a8aa8">'+esc(it.before)+'<span class="blank">?</span>'+esc(it.after)+'</span></div>';
+    opts=makeOpts(ans,G.course.concept.map(x=>x.answer),'answer');
+  }else if(G.kind==='term'){
+    const enFirst=Math.random()<.5;ans=enFirst?it.en:it.cn;
+    html='<div class="qtext">'+(enFirst?'这个英文术语的中文意思是？':'这个中文术语的英文说法是？')+
+      '<br><span style="color:var(--pink-d);font-size:19px">'+esc(enFirst?it.en:it.cn)+'</span></div>';
+    opts=makeOpts(ans,G.course.term.map(x=>enFirst?x.cn:x.en),enFirst?'cn':'en');
+  }else if(G.kind==='number'||G.kind==='cloze'){
+    ans=it.answer;
+    html='<div class="qtext">填入正确的数值：<br><span style="color:#9a8aa8">…'+esc(it.before)+'<span class="blank">?</span>'+esc(it.after)+'…</span></div>';
+    opts=makeOpts(ans,(it.options||[]).concat(G.course.number.map(x=>x.answer)),'answer');
+  }
+  b.innerHTML=html+'<div class="opts'+(opts.every(o=>o.length<24)?' two':'')+'" id="opts">'+
+    opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>';
+  b.querySelectorAll('.opt').forEach((el,i)=>el.onclick=()=>answer(opts[i],el,ans,it));
+}
+function makeOpts(ans,pool,key){
+  let o=[...new Set(pool.filter(x=>x&&x!==ans))];
+  if(o.length<3)o=DATA.courses.flatMap(c=>c[key==='answer'?'number':'term'].map(x=>x.answer||x.cn||x.en));
+  o=[...new Set(o.filter(x=>x&&x!==ans))];
+  return shuffle([ans,...shuffle(o).slice(0,3)]);
+}
+function answer(v,el,ans,it){
+  if(G.locked)return;G.locked=true;G.answered=true;
+  const ok=v===ans;
+  document.querySelectorAll('#opts .opt').forEach(b=>{b.disabled=true;if(b.textContent.slice(3)===ans)b.classList.add('right');});
+  if(!ok)el.classList.add('wrong');
+  if(ok){G.ok++;fx('答对了！');}else G.bad++;
+  const fb=$('fb');fb.className='fb show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'答对！★★★<br>':'答错了，正确答案是 <b>'+esc(ans)+'</b><br>')+
+    '<b>知识点：</b>'+esc(it.full||it.before+' '+ans+' '+it.after||'');
+  $('know').style.display='block';
+  $('know').innerHTML='<h4>理解要点</h4>'+esc((it.full||'').slice(0,220))+
+    (G.kind==='term'?'<br>中文：'+esc(it.cn)+'　英文：'+esc(it.en):'');
+  $('nextBtn').style.display='inline-block';$('showBtn').style.display='inline-block';
+  $('showBtn').onclick=()=>{$('know').style.display='block';};
+}
+function checkFlow(){
+  G.locked=true;
+  const correct=G.flowOrder.map((x,i)=>x.order).sort((a,b)=>a-b);
+  const picked=G.pickSeq.map(i=>G.flowOrder[i].order);
+  const ok=picked.every((v,i)=>v===correct[i]);
+  if(ok){G.ok++;fx('顺序正确！');}else G.bad++;
+  const fb=$('fb');fb.className='fb show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'排序正确！你已经掌握这门课的主线。':'顺序有误。正确主线是：')+
+    '<br><b>'+esc(G.flowOrder.slice().sort((a,b)=>a.order-b.order).map(x=>x.text).join(' → '))+'</b>';
+  $('know').style.display='block';
+  $('know').innerHTML='<h4>完整讲解</h4>'+G.course.paras.map(p=>'<div class="para">'+esc(p)+'</div>').join('');
+  $('nextBtn').style.display='inline-block';
+}
+function next(){
+  if(G.idx+1>=G.q.length){finish();return;}
+  G.idx++;render();
+}
+function finish(){
+  const k=G.course.name+':'+G.kind;
+  const done=(G.ok>=Math.ceil(G.q.length*0.6));
+  if(done)S.done[k]=true;save();
+  dlg('<h2 style="color:var(--pink-d)">'+(done?'玩法通关！':'再练一次会更牢')+'</h2>'+
+    '<div class="big">'+G.ok+' / '+G.q.length+'</div>'+
+    '<div class="txt">'+esc(G.course.name)+' · '+esc(G.title)+'<br>'+
+    (done?'这一块已经拿下，继续试试别的玩法吧！':'答对 60% 即可通关，错题的讲解已经显示在下方。')+'</div>'+
+    '<div class="row"><button class="btn green" onclick="closeDlg();goDetail()">回到科目</button>'+
+    '<button class="btn" onclick="closeDlg();startPlay(\''+G.kind+'\',\''+G.title+'\')">再来一局</button></div>');
+}
+function goDetail(){openCourse(G.course.name);}
+
+function bind(){
+  $('backHome').onclick=renderHome;
+  $('quitBtn').onclick=goDetail;
+  $('nextBtn').onclick=next;
+  $('modal').onclick=e=>{if(e.target===$('modal'))closeDlg();};
+  $('resetBtn').onclick=()=>{if(confirm('确定重置全部进度？')){S=fresh();save();renderHome();}};
+}
+S=load();bind();renderHome();
+</script>
+</body>
+</html>
