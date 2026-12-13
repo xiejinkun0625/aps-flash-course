@@ -2,9 +2,16 @@
 
 APS 审核面试备考用的「刷着听」播放器：**英语主持人语音主讲 + 逐句中文字幕**，一讲播完自动接下一讲，可随意切换科目/讲次、暂停续播、倍速、定时。
 
-> 个人备考材料，仓库设为私有。
+> 个人备考材料。
 
-## 直接使用
+## 在线地址（GitHub Pages）
+
+- 入口：<https://xiejinkun0625.github.io/aps-flash-course/>
+- 直接打开播放器：<https://xiejinkun0625.github.io/aps-flash-course/APS%E5%88%B7%E8%AF%BE%E7%9F%AD%E8%A7%86%E9%A2%91.html>
+
+手机上直接访问即可，首次进入点一次 ▶ 出声。音频按需分段加载，Wi-Fi 下更流畅。
+
+## 直接使用（本地）
 
 1. 把本仓库克隆/下载到本地，保证 `APS刷课短视频.html` 与 `en_audio/` 在同一目录。
 2. 双击 `APS刷课短视频.html` 用 Chrome / Edge 打开即可（音频走本地相对路径 `en_audio/`）。
