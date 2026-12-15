@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""合并 final_bilingual_v2.json + final_audio_meta.json -> bilingual_player_data.json"""
+"""合并 final_bilingual_v3.json + final_audio_meta.json -> bilingual_player_data.json"""
 import os, json, re
 HERE = os.path.dirname(__file__)
-b = json.load(open(os.path.join(HERE, 'final_bilingual_v2.json'), encoding='utf-8'))
+b = json.load(open(os.path.join(HERE, 'final_bilingual_v3.json'), encoding='utf-8'))
 mp = os.path.join(HERE, 'final_audio_meta.json')
 am = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else {'items': {}}
 items = am.get('items', {})
@@ -33,8 +33,10 @@ for ci, c in enumerate(b['courses']):
         'name': c['name'], 'short': c['short'], 'folder': c['folder'],
         'essence': c['essence'], 'essence_en': c['essence_en'],
         'questions': c['questions'], 'questions_en': c['questions_en'],
-        'guide_cn': c['guide_cn'], 'guide_en': c['guide_en'],
-        'recap_cn': c['recap_cn'], 'recap_en': c['recap_en'],
+        'guide_cn': c['guide_cn'],
+        'guide_en': ' '.join(u['en'] for u in c['guide_units'] if u.get('en')),
+        'recap_cn': c['recap_cn'],
+        'recap_en': ' '.join(u['en'] for u in c['recap_units'] if u.get('en')),
         'guide_audio': ({'file': guide['audio'],'duration':guide['duration'],'doc':tidy(guide['doc'])} if guide else None),
         'recap_audio': ({'file': recap['audio'],'duration':recap['duration'],'doc':tidy(recap['doc'])} if recap else None),
         'lectures': lectures,

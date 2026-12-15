@@ -144,7 +144,7 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(saved))}catch(e){}};
 let ci=0,ki=0,playing=false,rate=1.0,timerLeft=0,timerId=null,audio=null,cur=-1;
 let synth=window.speechSynthesis,voices=[];
 const COL=[['#3a4a9e','#7c8cff'],['#8e3c6a','#ff8fb1'],['#2b7a6e','#63e6d4'],['#9a6b2f','#ffd76a'],['#5b4a9e','#b39bff'],['#3c6a9e','#7bb8ff']];
-const SEC={hook:'Lead-in · 引入',body:'Main Points · 正文讲解',points:'Key Points · 板书要点',outro:'Wrap-up · 收束',guide:'Introduction · 导览',recap:'Summary · 总结'};
+const SEC={hook:'Structure · 课程结构',body:'Main Points · 原理与六要点',points:'Key Points · 数值与应用',outro:'Wrap-up · 联系与对比',guide:'Introduction · 导览',recap:'Summary · 总结'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1700)}
 function nUnits(x){return DATA.courses[x].lectures.length+2}

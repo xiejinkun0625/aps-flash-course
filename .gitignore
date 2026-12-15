@@ -7,3 +7,8 @@ audio/
 # Python 缓存
 __pycache__/
 *.pyc
+# 材料提取中间文本与成绩单分析数据（含个人成绩，不公开）
+*_extract.txt
+transcript_map.json
+# 旧版音频元数据备份（本地回退用）
+final_audio_meta.v2backup.json
